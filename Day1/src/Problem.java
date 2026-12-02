@@ -1,7 +1,7 @@
 /**
  * Developed by Vishesh Sharma
  * No AI
- * Advent of Code 2026 - Problem 1. 
+ * Advent of Code 2026 Day 1. 
  */
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.ArrayList;
 
-public class Problem1 {
+public class Problem {
 	public static void main(String[] args) {
 	    String filepath = "input.txt";
 	    HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
