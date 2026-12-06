@@ -12,14 +12,16 @@ import java.io.IOException;
 import java.util.Scanner;
 //it works, now do it one by one for each character from input
 public class Problem {
+	static String newPath= "";
+	static String inputPath = "input.txt";
+	static RoboPath path = new RoboPath();
+	static char startChar = 'r';
 	public static void main(String[] args) {
-		String inputPath = "input.txt";
-		char startChar = 'r';
-		int totalDist=0;
 		try(BufferedReader reader = new BufferedReader(new FileReader(inputPath))) {
 			int character;
 			while((character=reader.read())!= -1) {
-				totalDist += findDist(startChar,(char)character);
+				path.addToPath((char)character);
+				path.addDistance(path.findDist(startChar,(char)character));				
 				startChar = (char)character;
 			}
 		} catch(FileNotFoundException e) {
@@ -27,28 +29,60 @@ public class Problem {
 		} catch(IOException e) {
 			System.out.println("IOexception");
 		}
-		System.out.println(totalDist);
+		
+		char next = path.nextChar();
+		while(next!=' ') {
+			searchString(path.displayPath(),next);
+			next = path.nextChar(next);
+		}
+		
+		
+		//searchString("apricotsroots", 's');
+		
+		//if(searchString(path.displayPath(), 'r')==0);
+		System.out.println(newPath);
+		int totalDistNewPath = 0;
+		//string = "abcdefghijk"
+		for(int j=0;j<newPath.length()-1;j++) {
+			totalDistNewPath += path.findDist(newPath.charAt(j),newPath.charAt(j+1));
+		}
+		System.out.println("The input is : " + path.displayPath().length() + " characters long.");
+		System.out.println("The new path is :" + newPath.length() + " characters long.");
+		totalDistNewPath += 6;
+		System.out.println("The total distance travelled by the new path is : " + totalDistNewPath);
+		
 	}
 	
-	public static int findDist(char start, char end){
-		char[] directions = {'r','o','y','g','b','v'};
-		int startnum = 0;
-		int endnum = 0;
-		if(start==end) {
-			return 6;
-		} else{
-			for(int i=0;i<directions.length;i++) {
-				if(directions[i]==start) {
-					startnum = i;
-				}
-				if(directions[i]==end) {
-					endnum = i;
-				}
+	//recursive string and substring search method
+	static int searchString(String search, char target) {
+		//System.out.println("The new search string is: " + search);
+		boolean targetFound = false;
+			
+		for(int i=0;i<search.length(); i++) {
+			if(search.charAt(i)==target) {
+				if(i!=search.length()-1) {
+					newPath += search.charAt(i);
+					//System.out.println("Not last char");
+					//System.out.println(newPath);
+					searchString(search.substring(i+1),target);
+					return 0;
+				} else {
+					newPath += search.charAt(i);
+					//System.out.println("last char");
+				}	
+			} else {
+				//System.out.println(search.charAt(i) + " isn't the same as " + target);
 			}
-		}
-		if(startnum>endnum) {
-			return 6-(startnum-endnum);
 		} 
-		return endnum-startnum;
+		
+		if(targetFound == false){
+			//System.out.println("Target char not found");
+			return 0;
+		}
+	System.out.println("Nothing else executed");
+		//stop conditions
+		//if search isn't 0 letters. 
+		//if letter isn't found
+	return 0;
 	}
 }
