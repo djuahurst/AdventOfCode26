@@ -56,6 +56,9 @@ public class Forest {
 	}
 	
 	public boolean isTree(int row, int col) {
+		if(forest[row][col]=='.'){
+			return false;
+		}
 		//return if the cell at row x col has a tree or not
 		return true;
 	}
@@ -67,4 +70,6 @@ public class Forest {
 	public int getCols() {
 		return forest[0].length;
 	}
+
+
 }
