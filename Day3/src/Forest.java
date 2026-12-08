@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 
 
 public class Forest {
@@ -10,6 +11,7 @@ public class Forest {
 	private int column = 0;
 	private char[][] forest;
 	private String inputPath = "";
+	private ArrayList<Point> trees = new ArrayList<>();
 	
 	//a constructor that takes the input file's path as a argument and fills the inputPath variable, as well as initializes the forest 2-d character array 
 	public Forest(String inputPath) {
@@ -56,6 +58,25 @@ public class Forest {
 			}
 			System.out.println();
 		}
+	}	
+	
+	public int numOfTrees() {
+		int numberOfTrees = 0;
+		for(int i=0;i<getRows();i++) {
+			for(int j=0;j<getCols(); j++) {
+				if(isTree(i, j)) {
+					numberOfTrees+=1;
+					trees.add(new Point(i,j));
+				}
+			}
+		}
+		return trees.size();
+	}
+	
+	public void displayTreeCoords() {
+		for(Point tree : trees) {
+			System.out.println("(" + tree.getRow() + "," + tree.getCol() + ")");
+		}
 	}
 	
 	//takes a cell row and column and returns whether there is a tree there or not
@@ -71,11 +92,48 @@ public class Forest {
 	public int getRows() {
 		return forest.length;
 	}
-	
-	//return the total columns in the 2d array
+			
+	//return the total columns in the 2d array, specifically the number of cols in the first row
 	public int getCols() {
 		return forest[0].length;
 	}
-
-
+	
+	//look in a direction, report coordinates to the nearest tree
+	public Point findClosestTree(Point treeCoords) {
+		for(int i=treeCoords.getRow();i<getCols();i++) {
+			if(isTree(treeCoords.getRow(),i)) {
+				return new Point(treeCoords.getRow(), i);
+			}
+		}
+		return new Point(-1,-1);
+	}
+	
+	
+	
+	
+	//checks if there is a tree in the row of a given coordinate
+	public boolean treeAfter(Point treeCoords) {
+		boolean tree = false;
+		for(int i=treeCoords.getRow();i<getCols();i++) {
+			if(isTree(treeCoords.getRow(),i)) {
+				tree = true;
+			}
+		}
+		
+		if(tree) {
+			return true;
+		}
+		return false;
+	}
+	
+	public int treeInRowAfterCurrentTree(int row, int column) {
+		int totalTrees = 0;
+		for(int i=column;i<getCols();i++) {
+			if(isTree(row, i)) {
+				totalTrees+=1;
+			}
+		}
+		return totalTrees;
+	}
+	
 }
