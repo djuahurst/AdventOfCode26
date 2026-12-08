@@ -11,11 +11,6 @@ public class Problem {
 		forest.fillForest();
 		System.out.println("Here is the forest: ");
 		forest.displayForest();
-		System.out.println("Is there a tree at (1,10): "+forest.isTree(0,9));
-		System.out.println("Is there a tree at (4,27): "+forest.isTree(3,26));
-		System.out.println("Is there a tree at (8,10): "+forest.isTree(7,9));
-		System.out.println("Is there a tree at (11,3): "+forest.isTree(10,2));
-		System.out.println("Is there a tree at (8,10): "+forest.isTree(16,20));
 	}
 
 }

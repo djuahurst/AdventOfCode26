@@ -11,6 +11,7 @@ public class Forest {
 	private char[][] forest;
 	private String inputPath = "";
 	
+	//a constructor that takes the input file's path as a argument and fills the inputPath variable, as well as initializes the forest 2-d character array 
 	public Forest(String inputPath) {
 		this.inputPath = inputPath;
 		//take the input, and fill the 2 dimensional array
@@ -29,6 +30,7 @@ public class Forest {
 		}
 	}
 	
+	//Uses the input file to fill the 2 dimensional character array by the name of forest
 	public void fillForest() {
 		try(BufferedReader reader = new BufferedReader(new FileReader(inputPath))){
 			String line;
@@ -44,6 +46,7 @@ public class Forest {
 		}	
 	}
 	
+	//prints the forest array onto terminal
 	public void displayForest() {
 		DecimalFormat ft = new DecimalFormat("000");
 		for(int i=0;i<forest.length;i++) {
@@ -55,6 +58,7 @@ public class Forest {
 		}
 	}
 	
+	//takes a cell row and column and returns whether there is a tree there or not
 	public boolean isTree(int row, int col) {
 		if(forest[row][col]=='.'){
 			return false;
@@ -63,10 +67,12 @@ public class Forest {
 		return true;
 	}
 	
+	//returns the total rows in the 2d array
 	public int getRows() {
 		return forest.length;
 	}
 	
+	//return the total columns in the 2d array
 	public int getCols() {
 		return forest[0].length;
 	}
