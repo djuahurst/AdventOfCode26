@@ -20,18 +20,21 @@ public class Problem {
 					currentTree.setCol(j);
 					if(forest.treeAfter(currentTree)) {
 						int treesLeft = forest.treeInRowAfterCurrentTree(i, j);
-						while(treesLeft>0) {
+						Point closestTree = currentTree;
+						while(treesLeft!=0) {
 							//find the tree's coord.
-							Point closestTree = forest.findClosestTree(currentTree);
+							closestTree = forest.findClosestTree(closestTree);
 							if(closestTree.getRow() != -1) {
 								//find the distance
 								int distance = closestTree.getCol() - currentTree.getCol();
 								//is there a tree that many columns down? 
-								if(forest.isTree(currentTree.getRow()+distance, currentTree.getCol()) && forest.isTree(closestTree.getRow()+distance, closestTree.getCol())){
-									numOfSquares += 1;
-								};
+								if(currentTree.getRow()+distance < forest.getRows() && closestTree.getRow()+distance<forest.getRows()) {
+									if(forest.isTree(currentTree.getRow()+distance, currentTree.getCol()) && forest.isTree(closestTree.getRow()+distance, closestTree.getCol())){
+										numOfSquares += 1;
+									};
+								}
 							}
-							treesLeft-=1;
+							treesLeft = forest.treeInRowAfterCurrentTree(closestTree.getRow(),closestTree.getCol());
 						}
 					}
 				}
@@ -39,8 +42,27 @@ public class Problem {
 		}
 		
 		System.out.println("The number of trees in this forest is: " + forest.numOfTrees());
-		System.out.println("The tree coordinates are: ");
+		//System.out.println("The tree coordinates are: ");
 		//forest.displayTreeCoords();
-		System.out.println(numOfSquares);
+		System.out.println("The number of squares are : "+numOfSquares);
+		
+		//checking findClosestTree() 
+		/*System.out.println("is there a tree after (7,9): (" + forest.findClosestTree(new Point(7,9)).getRow() + "," + forest.findClosestTree(new Point(7,9)).getCol() + ")");
+		System.out.println("is there a tree after (62,110): (" + forest.findClosestTree(new Point(62,110)).getRow() + "," + forest.findClosestTree(new Point(62,110)).getCol() + ")");
+		System.out.println("is there a tree after (93,53): (" + forest.findClosestTree(new Point(93,53)).getRow() + "," + forest.findClosestTree(new Point(93,53)).getCol() + ")");
+		System.out.println("is there a tree after (15,140): (" + forest.findClosestTree(new Point(15,140)).getRow() + "," + forest.findClosestTree(new Point(15,140)).getCol() + ")");*/
+		
+		//checking treeAfter method
+		/*System.out.println("is there a tree after (7,9): " + forest.treeAfter(new Point(7,9)));
+		System.out.println("is there a tree after (62,110): " + forest.treeAfter(new Point(62,110)));
+		System.out.println("is there a tree after (93,53): " + forest.treeAfter(new Point(93,53)));
+		System.out.println("is there a tree after (15,140): " + forest.treeAfter(new Point(15,140)));*/
+		
+		//checking the treeInRowAfterCurrentTree method
+		/*System.out.println("The number of trees after (7,9): " + forest.treeInRowAfterCurrentTree(7,9));
+		System.out.println("The number of trees after (62,110): " + forest.treeInRowAfterCurrentTree(62,110));
+		System.out.println("The number of trees after (93,53): " + forest.treeInRowAfterCurrentTree(93,53));
+		System.out.println("The number of trees after (140,135): " + forest.treeInRowAfterCurrentTree(140,135));*/
+		
 	}
 }

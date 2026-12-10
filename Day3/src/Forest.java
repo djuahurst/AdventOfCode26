@@ -98,9 +98,13 @@ public class Forest {
 		return forest[0].length;
 	}
 	
+	public int getCols(int row) {
+		return forest[row].length;
+	}
+	
 	//look in a direction, report coordinates to the nearest tree
 	public Point findClosestTree(Point treeCoords) {
-		for(int i=treeCoords.getRow();i<getCols();i++) {
+		for(int i=treeCoords.getCol()+1;i<getCols(treeCoords.getRow());i++) {
 			if(isTree(treeCoords.getRow(),i)) {
 				return new Point(treeCoords.getRow(), i);
 			}
@@ -108,27 +112,26 @@ public class Forest {
 		return new Point(-1,-1);
 	}
 	
-	
-	
-	
-	//checks if there is a tree in the row of a given coordinate
+	//checks if there is a tree in the row of a given coordinate, after the tree's position
 	public boolean treeAfter(Point treeCoords) {
 		boolean tree = false;
-		for(int i=treeCoords.getRow();i<getCols();i++) {
-			if(isTree(treeCoords.getRow(),i)) {
-				tree = true;
+		if(treeCoords.getCol()<140) {
+			for(int i=treeCoords.getCol()+1;i<getCols(treeCoords.getRow());i++) {
+				if(isTree(treeCoords.getRow(),i)) {
+					tree = true;
+				}
 			}
 		}
-		
 		if(tree) {
 			return true;
 		}
 		return false;
 	}
 	
+	//finds how many trees are there after a given coordinate
 	public int treeInRowAfterCurrentTree(int row, int column) {
 		int totalTrees = 0;
-		for(int i=column;i<getCols();i++) {
+		for(int i=column+1;i<getCols(row);i++) {
 			if(isTree(row, i)) {
 				totalTrees+=1;
 			}
